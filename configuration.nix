@@ -60,6 +60,12 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
+  services.udev.packages = [
+    pkgs.yubikey-personalization
+  ];
+
+  services.gnome.gcr-ssh-agent.enable = false;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."lukas" = {
     isNormalUser = true;
@@ -87,6 +93,12 @@
     config = {
       init.defaultBranch = "main";
     };
+  };
+
+  programs.ssh = {
+    startAgent = true;
+    enableAskPassword = true;
+    askPassword = "${pkgs.openssh-askpass}/libexec/gtk-ssh-askpass";
   };
 
   # Allow unfree packages
