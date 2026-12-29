@@ -69,7 +69,7 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."lukas" = {
     isNormalUser = true;
-    # shell = pkgs.zsh;
+    shell = pkgs.zsh;
     description = "Lukas";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [

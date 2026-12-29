@@ -1,17 +1,46 @@
-{ pkgs, lib, ...}:
-
 {
+  pkgs,
+  lib,
+  ...
+}: {
   home.username = "lukas";
   home.homeDirectory = "/home/lukas";
   home.stateVersion = "26.11";
 
-  home.packages = with pkgs; [ 
+  home.packages = with pkgs; [
     fzf
     affinity-v3
     _1password-cli
     _1password-gui
     yubikey-manager
+    nerd-fonts.jetbrains-mono
   ];
+
+  fonts.fontconfig = {
+    enable = true;
+    defaultFonts = {
+      monospace = ["JetBrains Mono Nerd Font" "DejaVu Sans Mono"];
+      sansSerif = ["Liberation Sans"];
+      serif = ["Liberation Serif"];
+    };
+  };
+
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+
+    shellAliases = {
+      ll = "ls -lah";
+      update = "sudo nixos-rebuild switch --flake ~/nixos-config";
+    };
+
+    history.size = 10000;
+    history.ignoreAllDups = true;
+    history.path = "$HOME/.zsh_history";
+    history.ignorePatterns = ["rm *" "cp *" "ls *"];
+  };
 
   programs.git = {
     enable = true;
@@ -68,15 +97,14 @@
     };
   };
 
-  home.activation.allowGtkSshAskpass =
-    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      if [ -S "/run/user/$(id -u)/bus" ]; then
-        run ${pkgs.systemd}/bin/busctl --user call \
-          org.freedesktop.impl.portal.PermissionStore \
-          /org/freedesktop/impl/portal/PermissionStore \
-          org.freedesktop.impl.portal.PermissionStore \
-          SetPermission sbssas gnome true shortcuts-inhibitor \
-          gtk-ssh-askpass.desktop 1 GRANTED
-      fi
-    '';
+  home.activation.allowGtkSshAskpass = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    if [ -S "/run/user/$(id -u)/bus" ]; then
+      run ${pkgs.systemd}/bin/busctl --user call \
+        org.freedesktop.impl.portal.PermissionStore \
+        /org/freedesktop/impl/portal/PermissionStore \
+        org.freedesktop.impl.portal.PermissionStore \
+        SetPermission sbssas gnome true shortcuts-inhibitor \
+        gtk-ssh-askpass.desktop 1 GRANTED
+    fi
+  '';
 }
