@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.lukas = { pkgs, ... }: {
+  flake.modules.homeManager.workstation = { pkgs, ... }: {
     programs.vscode = {
       enable = true;
       package = pkgs.unstable.vscode;

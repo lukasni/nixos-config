@@ -1,6 +1,6 @@
 { inputs, ... }: {
   flake.overlays.affinity = inputs.affinity-nix.overlays.default;
-  flake.modules.homeManager.lukas = { pkgs, ... }: {
+  flake.modules.homeManager.workstation = { pkgs, ... }: {
     home.packages = [ pkgs.affinity-v3 ];
   };
 }

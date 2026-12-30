@@ -8,9 +8,11 @@ in {
   flake.nixosConfigurations.${host} = inputs.nixpkgs.lib.nixosSystem {
     inherit system;
     modules = [
-      ../../hardware-configuration.nix
+      ../../hosts/p43s/hardware-configuration.nix
       inputs.home-manager.nixosModules.home-manager
+      config.flake.modules.nixos.base
       config.flake.modules.nixos.workstation
+      config.flake.modules.nixos.lukas
       {
         networking.hostName = host;
         boot.loader.systemd-boot.enable = true;
@@ -23,17 +25,12 @@ in {
         home-manager = {
           useGlobalPkgs = true;
           useUserPackages = true;
-          users.lukas = home;
+          users.lukas.imports = [
+            home
+            config.flake.modules.homeManager.workstation
+          ];
         };
       }
     ];
-  };
-
-  flake.homeConfigurations.lukas = inputs.home-manager.lib.homeManagerConfiguration {
-    pkgs = import inputs.nixpkgs {
-      inherit system overlays;
-      config.allowUnfree = true;
-    };
-    modules = [ home ];
   };
 }

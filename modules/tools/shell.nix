@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.workstation = { pkgs, ... }: {
+  flake.modules.nixos.lukas = { pkgs, ... }: {
     programs.zsh.enable = true;
     users.users.lukas.shell = pkgs.zsh;
   };
@@ -13,7 +13,6 @@
       syntaxHighlighting.enable = true;
       shellAliases = {
         ll = "ls -lah";
-        update = "sudo nixos-rebuild switch --flake ~/nixos-config";
       };
       history = {
         size = 10000;

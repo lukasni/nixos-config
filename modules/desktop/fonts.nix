@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.lukas = { pkgs, ... }: {
+  flake.modules.homeManager.workstation = { pkgs, ... }: {
     home.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
     fonts.fontconfig = {
       enable = true;

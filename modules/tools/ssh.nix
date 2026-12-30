@@ -11,7 +11,7 @@ in {
     };
   };
 
-  flake.modules.homeManager.lukas = { pkgs, lib, ... }: {
+  flake.modules.homeManager.lukas = { pkgs, ... }: {
     home.packages = [ pkgs.yubikey-manager ];
     programs.ssh = {
       enable = true;
@@ -25,7 +25,9 @@ in {
         };
       };
     };
+  };
 
+  flake.modules.homeManager.workstation = { pkgs, lib, ... }: {
     xdg.desktopEntries.gtk-ssh-askpass = {
       name = "SSH Authentication";
       comment = "OpenSSH password and security key prompt";

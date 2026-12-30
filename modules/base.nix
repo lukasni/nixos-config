@@ -1,7 +1,5 @@
 {
-  flake.modules.nixos.workstation = { pkgs, ... }: {
-    time.timeZone = "America/Vancouver";
-    i18n.defaultLocale = "en_CA.UTF-8";
+  flake.modules.nixos.base = { pkgs, ... }: {
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
     environment.systemPackages = with pkgs; [ vim wget ];
     programs.neovim = {
